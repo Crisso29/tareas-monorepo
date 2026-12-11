@@ -1,0 +1,25 @@
+{
+  "name": "tareas-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App web (React + Vite) y móvil (Expo) que comparten lógica, validación Zod y backend Supabase en un monorepo con npm workspaces.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "web": "npm run dev --workspace=@app/web",
+    "mobile": "npm run start --workspace=@app/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "oxlint --deny-warnings apps packages",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspace=@app/web",
+    "ci": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "oxlint": "^1.94.0"
+  }
+}

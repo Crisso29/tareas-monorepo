@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Variables de entorno (nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Expo / Metro
+.expo/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+/apps/mobile/ios
+/apps/mobile/android
+
+# Supabase CLI
+supabase/.branches
+supabase/.temp
+
+# Logs y sistema
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
