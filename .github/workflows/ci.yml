@@ -112,9 +112,12 @@ jobs:
 
       # Desde la CLI v3, `db push` apunta al stack local por defecto;
       # --remote lo dirige al proyecto vinculado con `supabase link`.
+      # --yes confirma sin preguntar (en CI no hay terminal interactiva).
+      # La aprobación real es este pipeline: solo llega aquí si pasaron tipos,
+      # lint, pruebas (incluidas las de migraciones/RLS) y el build.
       - name: Aplicar migraciones pendientes
         if: steps.secretos.outputs.listo == 'true'
-        run: supabase db push --remote
+        run: supabase db push --remote --yes
 
   # ---------------------------------------------------------------------------
   # 4) CD opcional: publicar la web en Vercel (Supabase no aloja frontends)
