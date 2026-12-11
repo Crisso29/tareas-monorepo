@@ -110,9 +110,11 @@ jobs:
         if: steps.secretos.outputs.listo == 'true'
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
 
+      # Desde la CLI v3, `db push` apunta al stack local por defecto;
+      # --remote lo dirige al proyecto vinculado con `supabase link`.
       - name: Aplicar migraciones pendientes
         if: steps.secretos.outputs.listo == 'true'
-        run: supabase db push
+        run: supabase db push --remote
 
   # ---------------------------------------------------------------------------
   # 4) CD opcional: publicar la web en Vercel (Supabase no aloja frontends)

@@ -53,7 +53,7 @@ tareas-monorepo/
      ```bash
      npx supabase login
      npx supabase link --project-ref <ID_DEL_PROYECTO>
-     npx supabase db push
+     npx supabase db push --remote
      ```
    - **Manual:** copia el contenido de `supabase/migrations/20261204000000_crear_tareas.sql` en *SQL Editor* y ejecútalo.
 3. En *Project Settings → API* copia la **Project URL** y la clave **pública** (`anon` o `publishable`). Nunca uses la `service_role` en una app.
@@ -96,7 +96,7 @@ Las pruebas de `packages/database` aplican las **migraciones reales** sobre Post
 
 1. **Calidad:** `npm ci`, tipos, lint, pruebas y build web.
 2. **Móvil:** `expo export` comprueba que Metro empaqueta la app con `@app/shared`.
-3. **Desplegar Supabase** (solo en `main` y si todo lo anterior pasó): `supabase link` y `supabase db push` aplican las migraciones nuevas.
+3. **Desplegar Supabase** (solo en `main` y si todo lo anterior pasó): `supabase link` y `supabase db push --remote` aplican las migraciones nuevas.
 4. **Desplegar web en Vercel** (opcional): Supabase no aloja frontends, así que la web se publica en Vercel.
 
 Secretos que hay que crear en *GitHub → Settings → Secrets and variables → Actions*. Si faltan, el paso de despliegue se omite con un aviso y el pipeline no falla:
